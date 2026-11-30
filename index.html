@@ -79,7 +79,7 @@ function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');cl
 const NOW=new Date();
 const YEAR=NOW.getMonth()===0?NOW.getFullYear()-1:NOW.getFullYear();
 const wc=t=>(String(t).trim().match(/\S+/g)||[]).length;
-const MIN_WORDS=10,MIN_CHARS=50;
+const MIN_WORDS=4,MIN_CHARS=35;
 const okText=t=>wc(t)>=MIN_WORDS&&String(t).trim().length>=MIN_CHARS;
 const dayLabel=d=>new Date(YEAR,11,d).toLocaleDateString('es-ES',{day:'numeric',month:'long'});
 /* ---- Puente con el servidor (Google Apps Script) ---- */
@@ -178,7 +178,7 @@ function renderUserDay(d){
       <div class="row"><button class="btn" id="sv" data-act="save" data-d="${d}">${cur?'Guardar cambios':'Guardar respuesta'}</button><button class="btn ghost" data-act="home">Volver</button></div>
     </div>`;
   const ta=$('#ans'),cnt=$('#cnt');
-  const upd=()=>{const n=wc(ta.value),ok=okText(ta.value);cnt.textContent=ok?'Perfecto ✦ ('+n+' palabras)':'Cuéntame un poco más… '+n+' de '+MIN_WORDS+' palabras.';cnt.style.color=ok?'var(--gold)':'var(--mute)'};
+  const upd=()=>{const n=ta.value.trim().length,ok=okText(ta.value);cnt.textContent=ok?'Perfecto ✦':(n<MIN_CHARS?'Cuéntame un poco más… '+n+' de '+MIN_CHARS+' letras.':'Escribe una frase con alguna palabra más.');cnt.style.color=ok?'var(--gold)':'var(--mute)'};
   ta.addEventListener('input',upd);upd();
 }
 /* ====================== Admin ====================== */
@@ -294,7 +294,7 @@ app.addEventListener('click',async ev=>{
     case 'save':{
       const v=($('#ans').value||'').trim();
       let nm=null;
-      if(!okText(v))return toast('Cuéntame un poco más (unas '+MIN_WORDS+' palabras)');
+      if(!okText(v))return toast('Cuéntame un poco más, una frasecita corta');
       if(demo){S().answers[d]=v;if(nm)S().name=nm;uview={name:'home'};render();toast('Guardado ✦');break}
       b.disabled=true;
       try{
