@@ -20,7 +20,28 @@
 <canvas id="snow" aria-hidden="true"></canvas>
 <div id="app"><div class="splash">✦ Cargando…</div></div>
 <div id="toast" role="status"></div>
-<script>window.__INJ={params:Object.fromEntries(new URLSearchParams(location.search)),baseUrl:location.origin+location.pathname};</script>
+<script>
+(function(){
+  var p=Object.fromEntries(new URLSearchParams(location.search)),K='adv-link';
+  try{
+    if(p.u||p.k){localStorage.setItem(K,JSON.stringify(p.k?{k:p.k}:{u:p.u}))}
+    else{var s=JSON.parse(localStorage.getItem(K)||'null');if(s)p=s}
+  }catch(e){}
+  var base=location.origin+location.pathname;
+  window.__INJ={params:p,baseUrl:base};
+  try{
+    if(p.u||p.k){
+      var l=document.querySelector('link[rel=manifest]');
+      fetch('manifest.webmanifest').then(function(r){return r.json()}).then(function(m){
+        m.start_url=base+'?'+(p.k?'k='+encodeURIComponent(p.k):'u='+encodeURIComponent(p.u));
+        m.scope=base;
+        m.icons=m.icons.map(function(i){return Object.assign({},i,{src:new URL(i.src,base).href})});
+        l.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'}));
+      }).catch(function(){});
+    }
+  }catch(e){}
+})();
+</script>
 <script>
 "use strict";
 const DAYS=[
