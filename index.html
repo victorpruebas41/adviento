@@ -105,6 +105,7 @@ const LS_KEY='adviento-w-'+YEAR;
 function lsLoad(){try{const o=JSON.parse(localStorage.getItem(LS_KEY));if(o&&o.answers)return o}catch(e){}return null}
 function lsSave(){try{localStorage.setItem(LS_KEY,JSON.stringify(me))}catch(e){}}
 /* ====================== Arranque ====================== */
+let BOOTERR='';
 async function boot(){
   try{
     if(PARAMS.k){
@@ -116,6 +117,7 @@ async function boot(){
       if(r&&r.ok){ROLE='user';me.answers=r.answers||{};me.name=r.name||'';finalUrl=r.finalUrl||'';lsSave();return render()}
     }
   }catch(e){
+    BOOTERR=String((e&&e.message)||e);
     if(PARAMS.u&&!PARAMS.k){const l=lsLoad();if(l){ROLE='user';me=l;toast('Sin conexión: se muestra lo guardado');return render()}}
   }
   ROLE='none';render();
@@ -277,7 +279,7 @@ function renderAdmin(){
 /* ====================== Eventos ====================== */
 function render(){
   if(ROLE==='admin'&&!demo)return renderAdmin();
-  if(ROLE==='none'){app.innerHTML='<div class="bad">Este enlace no es válido.</div>';return}
+  if(ROLE==='none'){app.innerHTML=BOOTERR?'<div class="bad">No se pudo conectar.<br><small style="font-size:15px;opacity:.8">Inténtalo de nuevo en un momento.<br>('+esc(BOOTERR)+')</small></div>':(PARAMS.u||PARAMS.k)?'<div class="bad">Este enlace no es válido.</div>':'<div class="bad">Abre tu enlace completo.</div>';return}
   return renderUser();
 }
 app.addEventListener('click',async ev=>{
