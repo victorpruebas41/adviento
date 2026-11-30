@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adviento</title>
+<meta name="theme-color" content="#0f2a22">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Adviento">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--pine:#0f2a22;--pine2:#18402f;--wine:#5b1722;--gold:#f2c46d;--gold2:#ffe3a3;--red:#c0392b;--green:#1f6b45;--ink:#fbf3e2;--mute:#c9c3b0;--card:rgba(255,255,255,.08);--line:rgba(255,255,255,.18);--hand:'Mountains of Christmas','Cormorant Garamond',Georgia,serif;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;min-height:100%}body{font-family:var(--sans);color:var(--ink);line-height:1.5;background:linear-gradient(180deg,var(--pine) 0%,var(--pine2) 40%,#3a1a26 85%,var(--wine) 100%);background-attachment:fixed}body.admin{background:linear-gradient(180deg,#0a1030,#1b2859 70%,#2a3a74);background-attachment:fixed}#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}#app{position:relative;z-index:1;max-width:540px;margin:0 auto;padding:0 16px 60px}h1,h2,h3{margin:0;font-weight:700}button{font-family:inherit;cursor:pointer}button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.btn{display:inline-block;border:0;border-radius:999px;padding:12px 22px;font-weight:700;font-size:16px;color:#2a1c05;background:linear-gradient(180deg,var(--gold2),var(--gold));box-shadow:0 4px 16px rgba(242,196,109,.28)}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}.btn.small{padding:8px 15px;font-size:14px}.btn:disabled{opacity:.5}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.row.c{justify-content:center}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}textarea,.inp{width:100%;border-radius:14px;border:1px solid var(--line);background:rgba(6,10,28,.5);color:var(--ink);font:inherit;font-size:16px;padding:12px}textarea{min-height:120px;resize:vertical}.hint{font-size:13px;color:var(--mute);margin:6px 2px 0}.lbl{display:block;font-size:13px;color:var(--gold);font-weight:700;margin:12px 0 6px}#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(30px);opacity:0;background:#10173f;border:1px solid var(--gold);color:var(--gold2);padding:10px 18px;border-radius:999px;z-index:9;transition:.3s;pointer-events:none;font-weight:600;max-width:90vw;text-align:center}#toast.show{opacity:1;transform:translateX(-50%)}.modal{position:fixed;inset:0;background:rgba(5,8,25,.85);z-index:8;display:flex;align-items:center;justify-content:center;padding:18px}.modal .card{width:100%;max-width:480px;background:#141c4a}.splash{text-align:center;padding-top:30vh;color:var(--gold2);font-family:var(--serif);font-style:italic;font-size:24px}.garland{display:block;width:calc(100% + 32px);margin:0 -16px;height:auto}.garland .bulb{animation:tw 2.4s ease-in-out infinite}.hero{text-align:center;padding:2px 0 8px}.hero .star{font-size:36px;color:var(--gold);text-shadow:0 0 18px rgba(242,196,109,.85);animation:tw 3s ease-in-out infinite}.hero h1{font-family:var(--hand);font-size:54px;color:var(--gold2);letter-spacing:.02em;text-shadow:0 3px 0 #7d1f27,0 0 24px rgba(242,196,109,.35);line-height:1.05}.hero p{margin:6px 0 0;font-family:var(--serif);font-style:italic;font-size:21px;color:#e9dfc4}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}.gift{--box:#b8353a;--rib:#f2c46d;position:relative;aspect-ratio:1;border:0;border-radius:10px;padding:0;color:#2a1c05;background:linear-gradient(var(--rib),var(--rib)) center/17% 100% no-repeat,linear-gradient(var(--rib),var(--rib)) center/100% 17% no-repeat,var(--box);box-shadow:0 6px 14px rgba(0,0,0,.35),inset 0 -10px 16px rgba(0,0,0,.2);transition:transform .15s}.gift:active{transform:scale(.95)}.gift::before{content:"";position:absolute;top:-13%;left:22%;width:56%;height:28%;background:radial-gradient(circle at 26% 62%,var(--rib) 52%,transparent 54%),radial-gradient(circle at 74% 62%,var(--rib) 52%,transparent 54%)}.gift .n{position:absolute;inset:0;margin:auto;width:46%;height:46%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#e8b04a);display:flex;align-items:center;justify-content:center;font-family:var(--hand);font-size:22px;font-weight:700;color:#7d1f27;box-shadow:0 2px 6px rgba(0,0,0,.35)}.g0{--box:#b8353a;--rib:#f2c46d}.g1{--box:#1f6b45;--rib:#d8483f}.g2{--box:#f1e7d0;--rib:#c0392b}.g3{--box:#2d4a8a;--rib:#f2c46d}.gift.locked{filter:saturate(.3) brightness(.62)}.gift.locked::after{content:"🔒";position:absolute;right:5px;bottom:3px;font-size:11px}.gift.today{animation:pulse 2s ease-in-out infinite}.gift.done::after{content:"✦";position:absolute;right:5px;top:3px;font-size:15px;color:#fff3c4;text-shadow:0 0 8px #f2c46d}.eyebrow{color:var(--gold);letter-spacing:.14em;text-transform:uppercase;font-size:12px;font-weight:700;margin-top:16px}.tale{font-family:var(--serif);font-size:26px;font-style:italic;line-height:1.35;margin:8px 0 16px}.q{font-weight:700;font-size:18px;margin:0 0 10px}.dcard{border-color:rgba(242,196,109,.45)}.pre{text-align:center;padding-top:5vh}.pre .big{font-size:110px;filter:drop-shadow(0 0 24px rgba(242,196,109,.5));animation:tw 3s ease-in-out infinite}.pre p{font-family:var(--hand);font-size:34px;color:var(--gold2);margin:14px 0 4px}.pre small{color:var(--mute);font-size:15px}.final{margin-top:18px;text-align:center;border-color:rgba(242,196,109,.55);background:linear-gradient(160deg,rgba(242,196,109,.16),rgba(255,255,255,.05))}.final h2{font-family:var(--hand);font-size:32px;color:var(--gold2)}.final video{width:100%;border-radius:12px;margin-top:10px;background:#000}.demo{background:rgba(242,196,109,.14);border:1px dashed var(--gold);border-radius:12px;padding:8px 12px;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 0}.demo button{background:none;border:0;color:var(--gold2);text-decoration:underline;font-size:13px;padding:0}.foot{text-align:center;margin-top:24px}.foot button{background:none;border:0;color:#9aa3a0;font-size:12px;text-decoration:underline}.ahead{display:flex;align-items:center;justify-content:space-between;padding:18px 0 6px}.ahead h1{font-family:var(--serif);font-size:30px;color:var(--gold2)}.ahead small{color:var(--mute)}.tabs{display:flex;gap:6px;margin:8px 0 14px;overflow-x:auto}.tabs button{flex:1;white-space:nowrap;padding:9px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);font-weight:700;font-size:14px}.tabs button.on{background:var(--gold);color:#2a1c05;border-color:var(--gold)}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat b{display:block;font-size:30px;color:var(--gold2);font-family:var(--serif)}.stat span{font-size:13px;color:var(--mute)}.mini{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:10px}.mini button{aspect-ratio:1;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--mute);font-weight:700;font-size:13px}.mini button.a{background:rgba(242,196,109,.25);color:var(--gold2)}.mini button.c{background:var(--gold);color:#2a1c05}.day{margin-bottom:10px;padding:0;overflow:hidden}.day>button.hd{width:100%;display:flex;align-items:center;gap:10px;padding:13px 14px;background:none;border:0;color:var(--ink);text-align:left;font-size:15px}.day .no{min-width:30px;height:30px;border-radius:50%;background:var(--gold);color:#2a1c05;display:flex;align-items:center;justify-content:center;font-weight:800}.day .tag{margin-left:auto;font-size:12px;color:var(--mute);white-space:nowrap}.day .bd{padding:0 14px 14px;border-top:1px solid var(--line)}.ans{background:rgba(6,10,28,.45);border-radius:12px;padding:10px 12px;margin:6px 0;white-space:pre-wrap;word-break:break-word}.ans.empty{color:var(--mute);font-style:italic}.ctx{font-size:13px;color:var(--mute);margin:10px 0 0}.chk{display:flex;align-items:center;gap:8px;margin-top:12px;font-weight:700}.chk input{width:20px;height:20px;accent-color:#f2c46d}.steps{padding-left:20px;margin:8px 0}.steps li{margin:6px 0}.err{color:#ffb4a8}@keyframes tw{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:1;transform:scale(1.12)}}@keyframes pulse{0%,100%{box-shadow:0 6px 14px rgba(0,0,0,.35),0 0 0 0 rgba(242,196,109,.6)}50%{box-shadow:0 6px 14px rgba(0,0,0,.35),0 0 22px 6px rgba(242,196,109,.65)}}@media (prefers-reduced-motion:reduce){.hero .star,.garland .bulb,.gift.today,.pre .big{animation:none}}.bad{text-align:center;padding-top:28vh;color:var(--gold2);font-family:var(--serif);font-style:italic;font-size:26px}.intro{text-align:center;font-family:var(--serif);font-style:italic;font-size:20px;color:#e9dfc4;margin:12px 0 0;line-height:1.35}.linkbox{word-break:break-all;font-size:14px}</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div id="app"><div class="splash">✦ Cargando…</div></div>
+<div id="toast" role="status"></div>
+<script>window.__INJ={params:Object.fromEntries(new URLSearchParams(location.search)),baseUrl:location.origin+location.pathname};</script>
+<script>
+"use strict";
+const DAYS=[
+{r:"libro",s:"Nieva sin hacer ruido. Frente a ti hay una puerta con un libro entreabierto, y la primera página está en blanco.",q:"Si tu año fuera un libro, ¿qué título tendría y por qué?",p:"Ej.: «Un año de cosas nuevas», porque…"},
+{r:"ilusión",s:"La puerta se abre un poco más. Detrás hay un calendario antiguo, y la hoja de enero se mueve sola.",q:"¿Con qué ilusión o plan empezaste el año? Cuéntame dónde estabas.",p:"Ej.: Empecé el año con muchas ganas de…"},
+{r:"lugar",s:"Un camino aparece entre la nieve. Al fondo hay un lugar que te suena, y el aire huele a algo conocido.",q:"¿Qué lugar te hizo feliz este año? Cuéntame cómo era.",p:"Ej.: Me sentí muy bien en…"},
+{r:"persona",s:"Se oyen pasos suaves y alguien te sonríe desde lejos, como si te conociera de siempre.",q:"¿Quién te ha hecho sonreír este año? Cuéntame qué hizo.",p:"Ej.: Mi amiga me hizo reír cuando…"},
+{r:"meta",s:"Sobre una mesita, una cinta dorada espera junto a una pequeña medalla de papel.",q:"¿Qué meta o logro has cumplido este año? Cuéntame cómo fue.",p:"Ej.: Conseguí terminar…"},
+{r:"aprendizaje",s:"Una luz cálida ilumina un cuaderno abierto, lleno de cosas que antes no sabías hacer.",q:"¿Qué has aprendido este año que antes no sabías?",p:"Ej.: Aprendí a…"},
+{r:"risa",s:"La nieve amortigua los pasos. De algún rincón llega una risa que te suena.",q:"¿Cuándo te reíste mucho este año? Cuéntame dónde estabas y qué pasó.",p:"Ej.: Me reí muchísimo cuando…"},
+{r:"recuerdo sensorial",s:"Un aroma a canela cruza el aire y, muy lejos, suena una melodía conocida.",q:"¿Qué canción, olor o sabor te recuerda a este año? Cuéntame por qué.",p:"Ej.: Me recuerda a este año porque…"},
+{r:"primera vez",s:"Hay una huella nueva en la nieve, justo delante de la puerta. Nadie había pasado antes por ahí.",q:"¿Qué hiciste por primera vez este año? Cuéntame cómo fue.",p:"Ej.: Por primera vez me atreví a…"},
+{r:"escapada",s:"Una maleta pequeña asoma tras la puerta, con una bufanda y un billete a medio doblar.",q:"¿Cuál fue tu mejor escapada o plan fuera de casa? Cuéntame qué hiciste.",p:"Ej.: Fuimos a… y lo mejor fue…"},
+{r:"día especial",s:"Es un día cualquiera, de los que no se anuncian. Y de pronto, algo brilla en la ventana.",q:"¿Qué día normal se convirtió en especial? Cuéntame qué pasó.",p:"Ej.: Era un día normal, pero…"},
+{r:"mesa",s:"Huele a pan caliente. Hay una mesa larga con velas, platos y sillas que esperan.",q:"¿Cuál ha sido tu mejor comida o celebración del año? Cuéntame con quién estabas.",p:"Ej.: Comimos todos juntos y…"},
+{r:"reto",s:"Delante hay un puente de cuerda cubierto de escarcha. Parece alto, pero tú ya estás al otro lado.",q:"¿Qué cosa te daba respeto y al final hiciste? Cuéntame cómo salió.",p:"Ej.: Me daba respeto, pero lo hice y…"},
+{r:"detalle",s:"Sobre el felpudo hay un paquete pequeño, atado con un lazo rojo y sin remitente.",q:"¿Cuál es el mejor regalo, detalle o sorpresa que diste o recibiste?",p:"Ej.: Me hizo mucha ilusión cuando…"},
+{r:"capacidad",s:"Un espejo empañado se despeja poco a poco, y te devuelve una mirada decidida.",q:"¿Qué descubriste este año que eres capaz de hacer?",p:"Ej.: Descubrí que soy capaz de…"},
+{r:"calma",s:"Todo se queda en silencio. Cae una nieve lenta y la luz es dorada.",q:"¿Cuál fue tu momento de más calma y felicidad este año? Cuéntame dónde estabas.",p:"Ej.: Me sentí en paz cuando…"},
+{r:"hábito",s:"Una lámpara pequeña se enciende sola, junto a una taza humeante y una manta.",q:"¿Qué cosa buena has empezado a hacer por ti este año?",p:"Ej.: He empezado a… y me siento…"},
+{r:"gracias",s:"En la ventana hay un cristal empañado y un dedo ha escrito una sola palabra: «gracias».",q:"¿A quién le darías las gracias por algo bueno de este año y por qué?",p:"Ej.: Le daría las gracias a… porque…"},
+{r:"palabras",s:"Una voz amable susurra desde el otro lado de la puerta, con palabras que se quedan.",q:"¿Qué palabras bonitas te dijeron este año? Cuéntame quién y cuándo.",p:"Ej.: Me dijo algo que nunca olvidaré…"},
+{r:"orgullo",s:"Se enciende una pequeña estrella sobre la puerta, y es toda para ti.",q:"¿Qué es lo que más orgullo te da de este año?",p:"Ej.: Estoy muy orgullosa de…"},
+{r:"mejor día",s:"Entre las hojas del calendario, una brilla más que las demás.",q:"¿Cuál fue el mejor día del año? Cuéntame qué pasó.",p:"Ej.: El mejor día fue cuando…"},
+{r:"hoy",s:"Casi al final del camino, te paras un momento y miras todo lo que has recorrido.",q:"Mirando atrás, ¿cómo te sientes hoy con todo lo que has vivido?",p:"Ej.: Me siento… porque este año…"},
+{r:"deseo",s:"Una luz pequeña flota delante de ti, esperando que le confíes algo.",q:"¿Qué deseas para el año que viene?",p:"Ej.: Deseo que el año que viene…"},
+{r:"mensaje",s:"Última puerta. La nieve se detiene y todo huele a Navidad. Alguien te entrega un sobre en blanco.",q:"Escríbete una frase bonita para leer dentro de un año.",p:"Ej.: Dentro de un año quiero acordarme de…"}
+];
+const INJ=window.__INJ||{params:{},baseUrl:''};
+const PARAMS=INJ.params||{};
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2400)}
+const NOW=new Date();
+const YEAR=NOW.getMonth()===0?NOW.getFullYear()-1:NOW.getFullYear();
+const wc=t=>(String(t).trim().match(/\S+/g)||[]).length;
+const MIN_WORDS=10,MIN_CHARS=50;
+const okText=t=>wc(t)>=MIN_WORDS&&String(t).trim().length>=MIN_CHARS;
+const dayLabel=d=>new Date(YEAR,11,d).toLocaleDateString('es-ES',{day:'numeric',month:'long'});
+/* ---- Puente con el servidor (Google Apps Script) ---- */
+const EXEC="https://script.google.com/macros/s/AKfycbzazTVKV0cwwoLrDaTYJGSwuWIzsol-rpmRKkGdI1O1rE0QN6YqRLmEBvR6xZQK2nzcTw/exec";
+function api(fn,args){
+  return fetch(EXEC,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:args||{}})}).then(r=>{if(!r.ok)throw new Error('http');return r.json()});
+}
+let ROLE=null,demo=false;
+let me={answers:{},name:''},demoS={answers:{},name:''};
+let finalUrl='';
+let uview={name:'home'};
+const S=()=>demo?demoS:me;
+const nombre=()=>{const a=(S().name||'').trim();return a?a.slice(0,40):'el protagonista'};
+const fill=s=>s.split('{nombre}').join(nombre());
+function todayN(){
+  if(ROLE==='admin'||demo)return 24;
+  const m=NOW.getMonth(),d=NOW.getDate();
+  if(m===11)return d>=25?24:d;
+  if(m===0)return 24;
+  return 0;
+}
+const LS_KEY='adviento-w-'+YEAR;
+function lsLoad(){try{const o=JSON.parse(localStorage.getItem(LS_KEY));if(o&&o.answers)return o}catch(e){}return null}
+function lsSave(){try{localStorage.setItem(LS_KEY,JSON.stringify(me))}catch(e){}}
+/* ====================== Arranque ====================== */
+async function boot(){
+  try{
+    if(PARAMS.k){
+      const r=await api('adminState',{k:PARAMS.k});
+      if(r&&r.ok){ROLE='admin';A.srv=r;A.kv=Object.assign(A.kv,r.kv||{});A.answers=r.answers||{};A.name=(r.kv&&r.kv.name)||'';document.body.classList.add('admin');return render()}
+    }
+    if(PARAMS.u){
+      const r=await api('userState',{u:PARAMS.u});
+      if(r&&r.ok){ROLE='user';me.answers=r.answers||{};me.name=r.name||'';finalUrl=r.finalUrl||'';lsSave();return render()}
+    }
+  }catch(e){
+    if(PARAMS.u&&!PARAMS.k){const l=lsLoad();if(l){ROLE='user';me=l;toast('Sin conexión: se muestra lo guardado');return render()}}
+  }
+  ROLE='none';render();
+}
+/* ====================== Usuaria ====================== */
+function garland(){
+  const cols=['#e04b3f','#f2c46d','#4bb36f','#5b8ef0'];
+  let s='<svg class="garland" viewBox="0 0 400 52" aria-hidden="true"><path d="M0,10 ';
+  for(let i=0;i<8;i++)s+=`Q${i*50+25},46 ${(i+1)*50},10 `;
+  s+='" fill="none" stroke="#2f7a4a" stroke-width="5" stroke-linecap="round"/><path d="M0,10 ';
+  for(let i=0;i<8;i++)s+=`Q${i*50+25},46 ${(i+1)*50},10 `;
+  s+='" fill="none" stroke="#7bd28f" stroke-width="1.5" stroke-dasharray="3 6" opacity=".7"/>';
+  let k=0;
+  for(let i=0;i<8;i++){
+    for(const [x,y] of [[i*50+12.5,23.5],[i*50+25,28],[i*50+37.5,23.5]]){
+      const c=cols[k%4];
+      s+=`<g class="bulb" style="animation-delay:${(k%6)*.35}s;transform-origin:${x}px ${y+8}px"><rect x="${x-2}" y="${y-1}" width="4" height="5" fill="#6b5a2a"/><ellipse cx="${x}" cy="${y+9}" rx="5.5" ry="7.5" fill="${c}"/><ellipse cx="${x-1.6}" cy="${y+6.5}" rx="1.5" ry="2.5" fill="#fff" opacity=".6"/></g>`;
+      k++;
+    }
+  }
+  return s+'</svg>';
+}
+const demoBar=()=>demo?`<div class="demo"><span>Modo demostración · no se guarda nada</span><button data-act="exitdemo">Salir</button></div>`:'';
+function renderUser(){
+  window.scrollTo(0,0);
+  if(uview.name==='day')return renderUserDay(uview.d);
+  const t=todayN(),S0=S(),count=Object.keys(S0.answers).length;
+  let html=`${garland()}${demoBar()}<header class="hero"><div class="star">✦</div><h1>Adviento</h1><p>Una puerta cada día.</p></header>`;
+  if(t===0){
+    const days=Math.ceil((new Date(YEAR,11,1)-new Date(NOW.getFullYear(),NOW.getMonth(),NOW.getDate()))/86400000);
+    html+=`<div class="pre"><div class="big">🎁</div><p>Algo se está preparando…</p><small>La primera puerta se abre el 1 de diciembre${days>0?` · faltan ${days} día${days===1?'':'s'}`:''}.</small></div>`;
+  }else{
+    let g='';
+    for(let d=1;d<=24;d++){
+      const cls=['gift','g'+((d-1)%4)];
+      if(d>t)cls.push('locked');else{if(d===t&&!demo)cls.push('today');if(S0.answers[d])cls.push('done')}
+      g+=`<button class="${cls.join(' ')}" data-d="${d}" aria-label="Puerta ${d}${d>t?' (cerrada)':''}${S0.answers[d]?' (abierta)':''}"><span class="n">${d}</span></button>`;
+    }
+    if(count===0&&!demo)html+=`<p class="intro">24 días, una puerta al día.<br>Cada pregunta es sobre tu año de verdad.<br>Cuéntalo con tus palabras.</p>`;
+    html+=`<div class="grid">${g}</div>`;
+    if(t>=24&&count>0){
+      if(finalUrl&&!demo)html+=`<div class="card final"><h2>🎄 Tu película de Navidad</h2><p style="margin:8px 0 12px;color:var(--mute)">Ya está lista.</p><a class="btn" href="${esc(finalUrl)}" target="_blank" rel="noopener" style="text-decoration:none">Ver mi película</a></div>`;
+      else html+=`<div class="card final"><h2>🎁 Tu sorpresa</h2><p style="margin:6px 0 0;color:var(--mute)">${count<24?'Aún quedan puertas por abrir.':'Ya has abierto todas las puertas. La sorpresa de Navidad llegará pronto.'}</p></div>`;
+    }
+  }
+  html+=`<div class="foot">${demo?'':''}</div>`;
+  app.innerHTML=html;
+}
+function renderUserDay(d){
+  const D=DAYS[d-1],cur=S().answers[d]||'';
+  app.innerHTML=`${garland()}${demoBar()}
+    <div class="eyebrow">Puerta ${d} · ${dayLabel(d)}</div>
+    <p class="tale">${esc(fill(D.s))}</p>
+    <div class="card dcard">
+      <p class="q">${esc(fill(D.q))}</p>
+      <textarea id="ans" placeholder="${esc(D.p)}" maxlength="700" aria-label="Tu respuesta">${esc(cur)}</textarea>
+      <p class="hint" id="cnt"></p>
+      <div class="row"><button class="btn" id="sv" data-act="save" data-d="${d}">${cur?'Guardar cambios':'Guardar respuesta'}</button><button class="btn ghost" data-act="home">Volver</button></div>
+    </div>`;
+  const ta=$('#ans'),cnt=$('#cnt');
+  const upd=()=>{const n=wc(ta.value),ok=okText(ta.value);cnt.textContent=ok?'Perfecto ✦ ('+n+' palabras)':'Cuéntame un poco más… '+n+' de '+MIN_WORDS+' palabras.';cnt.style.color=ok?'var(--gold)':'var(--mute)'};
+  ta.addEventListener('input',upd);upd();
+}
+/* ====================== Admin ====================== */
+let A={srv:{},kv:{email:'',bible:{estilo:'',personajes:''},prompts:{},done:{},finalUrl:''},answers:{},name:'',tab:'resumen',open:0};
+const DEFAULT_STYLE='warm storybook watercolor illustration, soft golden light, snowy blue night, gentle textured paper grain, cozy and tender mood';
+let saving=Promise.resolve();
+function saveKV(keys){
+  const patch={};keys.forEach(k=>patch[k]=A.kv[k]);
+  saving=saving.then(()=>api('adminSave',{k:PARAMS.k,patch})).then(r=>{if(!r||!r.ok)toast('No se pudo guardar')}).catch(()=>toast('No se pudo guardar'));
+  return saving;
+}
+async function refreshAdmin(){
+  try{const r=await api('adminState',{k:PARAMS.k});if(r&&r.ok){A.answers=r.answers||{};A.kv=Object.assign(A.kv,r.kv||{});A.name=(r.kv&&r.kv.name)||'';A.srv=r;toast('Actualizado ✦');render()}}catch(e){toast('No se pudo actualizar')}
+}
+const pname=()=>'ella';
+const dayCtx=d=>DAYS[d-1].s.split('{nombre}').join(pname());
+const dayQ=d=>DAYS[d-1].q.split('{nombre}').join(pname());
+function userLink(){return (INJ.baseUrl||A.srv.baseUrl||'')+'?u='+(A.srv.userKey||'')}
+function inviteText(){return `Hay algo esperándote.\n\nSe abre el 1 de diciembre.\n\n${userLink()}\n\n✦`}
+function requestText(onlyNew){
+  const b=A.kv.bible||{};
+  let o=`Hazme los prompts para Google Flow (un clip de 8 segundos por día, en inglés, un párrafo de 70 a 120 palabras, sin texto en pantalla, sin diálogos y sin música) para estos días de mi calendario de adviento. Es un vídeo sobre el año real de una persona, todo en positivo. No muestres rostros reconocibles: usa manos, siluetas, de espaldas, objetos, lugares y luces. Mantén el mismo estilo en todos los clips.\n\nEstilo visual: ${b.estilo||DEFAULT_STYLE}\nDetalles recurrentes: ${b.personajes||'(deduce de las respuestas los detalles que se repitan y mantenlos)'}\n\n`;
+  let n=0;
+  for(let d=1;d<=24;d++){
+    if(!A.answers[d])continue;
+    if(onlyNew&&A.kv.prompts[d])continue;
+    n++;o+=`DÍA ${d}\nEscena: ${dayCtx(d)}\nPregunta: ${dayQ(d)}\nRespuesta: ${A.answers[d]}\n\n`;
+  }
+  return n?o:'';
+}
+function allText(){
+  let o=`Respuestas del calendario de adviento (${pname()}):\n\n`;
+  for(let d=1;d<=24;d++)o+=`Día ${d} (${DAYS[d-1].r}): ${A.answers[d]||'(sin respuesta)'}\n`;
+  const b=A.kv.bible||{};
+  return o+`\nEstilo visual: ${b.estilo||DEFAULT_STYLE}\nDetalles recurrentes: ${b.personajes||''}\n`;
+}
+function showCopy(text){
+  const m=document.createElement('div');m.className='modal';
+  m.innerHTML=`<div class="card"><p class="q">Selecciona y copia el texto</p><textarea id="cp" readonly style="min-height:220px"></textarea><div class="row"><button class="btn small" id="cl">Cerrar</button></div></div>`;
+  document.body.appendChild(m);
+  const ta=m.querySelector('#cp');ta.value=text;ta.focus();ta.select();
+  m.querySelector('#cl').onclick=()=>m.remove();
+}
+async function copyText(text){
+  try{await navigator.clipboard.writeText(text);toast('Copiado ✦')}catch(e){
+    try{const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();if(ok)return toast('Copiado ✦')}catch(_){}
+    showCopy(text)}
+}
+function renderAdmin(){
+  const a=A.answers,n=Object.keys(a).length,done=A.kv.done||{},cl=Object.keys(done).filter(k=>done[k]).length;
+  const tabs=[['resumen','Resumen'],['dias','Días'],['historia','Historia'],['invitar','Invitar']];
+  let body='';
+  if(A.tab==='resumen'){
+    let mini='';for(let d=1;d<=24;d++)mini+=`<button class="${done[d]?'c':a[d]?'a':''}" data-act="goday" data-d="${d}">${d}</button>`;
+    body+=`<div class="stats"><div class="card stat"><b>${n}/24</b><span>respuestas</span></div><div class="card stat"><b>${cl}/24</b><span>clips hechos</span></div></div>
+    <div class="card" style="margin-top:10px"><div class="mini">${mini}</div><p class="hint">Tenue = respondido · Dorado = clip hecho. Toca un día para abrirlo.</p></div>
+    <div class="row"><button class="btn small" data-act="refresh">Actualizar</button><button class="btn ghost small" data-act="demo">Ver cómo lo ve ella (demo)</button>${A.srv.sheetUrl?`<a class="btn ghost small" href="${esc(A.srv.sheetUrl)}" target="_blank" rel="noopener" style="text-decoration:none">Abrir hoja de respuestas</a>`:''}</div>`;
+  }
+  if(A.tab==='dias'){
+    const newCount=Object.keys(a).filter(d=>!A.kv.prompts[d]).length;
+    body+=`<div class="card" style="margin-bottom:12px"><p style="margin:0 0 4px"><b>Prompts para Flow</b></p><p class="hint" style="margin:0">Copia las respuestas nuevas, pégamelas en el chat y te devuelvo los prompts. Guárdalos aquí abajo.</p><div class="row"><button class="btn small" data-act="reqnew" ${newCount?'':'disabled'}>Copiar ${newCount} nueva${newCount===1?'':'s'} para Claude</button><button class="btn small ghost" data-act="refresh">Actualizar</button></div></div>`;
+    for(let d=1;d<=24;d++){
+      const D=DAYS[d-1],ans=a[d],pr=A.kv.prompts[d],dn=done[d],open=A.open===d;
+      body+=`<div class="card day"><button class="hd" data-act="toggle" data-d="${d}"><span class="no">${d}</span><span>${esc(D.r)}</span><span class="tag">${dn?'🎬 clip':pr?'📝 prompt':ans?'✍️ respondido':'—'}</span></button>`;
+      if(open){
+        body+=`<div class="bd"><p class="ctx">${esc(dayCtx(d))}</p><p class="ctx" style="margin-top:4px"><b>${esc(dayQ(d))}</b></p>
+          <div class="ans ${ans?'':'empty'}">${ans?esc(ans):'Todavía no ha respondido.'}</div>
+          <label class="lbl">Prompt para Google Flow</label><textarea data-field="prompt" data-d="${d}" style="min-height:170px" placeholder="Pega aquí el prompt que te dé Claude">${esc(pr||'')}</textarea>
+          <div class="row"><button class="btn small" data-act="copyprompt" data-d="${d}" ${pr?'':'disabled'}>Copiar prompt</button></div>
+          <label class="chk"><input type="checkbox" data-field="done" data-d="${d}" ${dn?'checked':''}> Clip hecho en Flow</label></div>`;
+      }
+      body+='</div>';
+    }
+  }
+  if(A.tab==='historia'){
+    const b=A.kv.bible||{};
+    body+=`<div class="card"><h3>Biblia visual</h3><p class="hint" style="margin:4px 0 0">Se incluye al pedir los prompts para que todos los clips tengan el mismo aire.</p>
+      <label class="lbl">Estilo</label><textarea data-field="estilo" style="min-height:70px" placeholder="${esc(DEFAULT_STYLE)}">${esc(b.estilo||'')}</textarea>
+      <label class="lbl">Detalles recurrentes</label><textarea data-field="personajes" style="min-height:130px" placeholder="Opcional: colores, objetos o lugares que se repiten">${esc(b.personajes||'')}</textarea>
+      <div class="row"><button class="btn small" data-act="copyall" ${n?'':'disabled'}>Copiar todo para Claude</button></div></div>
+    <div class="card" style="margin-top:12px"><h3>Película final</h3><p class="hint" style="margin:4px 0 8px">Cuando esté lista, pega aquí un enlace (YouTube sin listar, Drive…). Ella verá un botón en su calendario.</p>
+      <input class="inp" data-field="finalUrl" placeholder="https://…" value="${esc(A.kv.finalUrl||'')}"></div>`;
+  }
+  if(A.tab==='invitar'){
+    const em=A.kv.email||'';
+    const mail=`mailto:${encodeURIComponent(em)}?subject=${encodeURIComponent('🎁')}&body=${encodeURIComponent(inviteText())}`;
+    body+=`<div class="card"><h3>Quién participa</h3>
+      <label class="lbl" for="em">Correo de la persona</label><input id="em" class="inp" type="email" inputmode="email" data-field="email" placeholder="nombre@correo.com" value="${esc(em)}">
+      <p class="hint">Solo se guarda aquí para que no se te olvide.</p></div>
+    <div class="card" style="margin-top:12px"><h3>Su enlace</h3><p class="hint" style="margin:4px 0 8px">Ella no necesita cuenta de nada. Quien tenga este enlace puede escribir, así que mándaselo solo a ella.</p>
+      <div class="ans linkbox">${esc(userLink())}</div>
+      <label class="lbl">Mensaje</label><div class="ans">${esc(inviteText())}</div>
+      <div class="row"><button class="btn small" data-act="copyinvite">Copiar mensaje</button>${em?`<a class="btn small ghost" href="${mail}" style="text-decoration:none">Abrir en mi correo</a>`:''}</div></div>`;
+  }
+  app.innerHTML=`<div class="ahead"><h1>Adviento · Admin</h1><small>${esc(pname())}</small></div>
+    <div class="tabs">${tabs.map(([k,l])=>`<button class="${A.tab===k?'on':''}" data-act="tab" data-tab="${k}">${l}</button>`).join('')}</div>${body}`;
+}
+/* ====================== Eventos ====================== */
+function render(){
+  if(ROLE==='admin'&&!demo)return renderAdmin();
+  if(ROLE==='none'){app.innerHTML='<div class="bad">Este enlace no es válido.</div>';return}
+  return renderUser();
+}
+app.addEventListener('click',async ev=>{
+  const b=ev.target.closest('button');if(!b)return;
+  const act=b.dataset.act,d=+b.dataset.d;
+  if(!act&&d){
+    if(d>todayN())return toast('Todavía no… ✦');
+    uview={name:'day',d};return render();
+  }
+  switch(act){
+    case 'home':uview={name:'home'};render();break;
+    case 'save':{
+      const v=($('#ans').value||'').trim();
+      let nm=null;
+      if(!okText(v))return toast('Cuéntame un poco más (unas '+MIN_WORDS+' palabras)');
+      if(demo){S().answers[d]=v;if(nm)S().name=nm;uview={name:'home'};render();toast('Guardado ✦');break}
+      b.disabled=true;
+      try{
+        const r=await api('saveAnswer',{u:PARAMS.u,day:d,text:v,name:nm||undefined});
+        if(!r||!r.ok)throw new Error('x');
+        me.answers[d]=v;if(nm)me.name=nm;lsSave();
+        uview={name:'home'};render();toast('Guardado ✦');
+      }catch(e){b.disabled=false;toast('No se pudo guardar. Inténtalo de nuevo.')}
+      break;
+    }
+    case 'demo':demo=true;demoS={answers:{},name:''};uview={name:'home'};document.body.classList.remove('admin');render();break;
+    case 'exitdemo':demo=false;uview={name:'home'};document.body.classList.toggle('admin',ROLE==='admin');render();break;
+    case 'tab':A.tab=b.dataset.tab;render();window.scrollTo(0,0);break;
+    case 'toggle':A.open=A.open===d?0:d;render();break;
+    case 'goday':A.tab='dias';A.open=d;render();break;
+    case 'refresh':refreshAdmin();break;
+    case 'reqnew':copyText(requestText(true));break;
+    case 'copyall':copyText(allText());break;
+    case 'copyprompt':copyText(A.kv.prompts[d]);break;
+    case 'copyinvite':copyText(inviteText());break;
+  }
+});
+app.addEventListener('change',ev=>{
+  const t=ev.target,f=t.dataset&&t.dataset.field;if(!f||ROLE!=='admin')return;
+  const d=+t.dataset.d;
+  if(f==='prompt'){A.kv.prompts[d]=t.value.trim();if(!A.kv.prompts[d])delete A.kv.prompts[d];saveKV(['prompts'])}
+  else if(f==='done'){A.kv.done[d]=t.checked;saveKV(['done'])}
+  else if(f==='estilo'||f==='personajes'){A.kv.bible=Object.assign({},A.kv.bible,{[f]:t.value});saveKV(['bible'])}
+  else if(f==='email'){A.kv.email=t.value.trim();saveKV(['email']);render()}
+  else if(f==='finalUrl'){A.kv.finalUrl=t.value.trim();saveKV(['finalUrl'])}
+  if(f==='done')render();
+});
+/* ====================== Nieve ====================== */
+(function snow(){
+  const c=$('#snow'),x=c.getContext('2d');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  let w,h,f=[];
+  const size=()=>{w=c.width=innerWidth;h=c.height=innerHeight};size();addEventListener('resize',size);
+  for(let i=0;i<70;i++)f.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2.2+.6,v:Math.random()*.6+.25,s:Math.random()*Math.PI*2});
+  (function loop(){
+    if(!document.hidden){
+      x.clearRect(0,0,w,h);x.fillStyle='rgba(255,255,255,.75)';
+      for(const p of f){p.y+=p.v;p.s+=.01;p.x+=Math.sin(p.s)*.4;if(p.y>h+5){p.y=-5;p.x=Math.random()*w}x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fill()}
+    }
+    requestAnimationFrame(loop);
+  })();
+})();
+boot();
+if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
+</script>
+</body>
+</html>
